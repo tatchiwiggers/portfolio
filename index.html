@@ -70,8 +70,6 @@
   .proj .tech{color:var(--dim);font-size:13.5px;margin-top:8px}
   .proj .tech b{color:var(--teal2)}
   .proj .plinks{margin-top:12px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:600}
-  .placeholder{border-style:dashed;opacity:.9}
-  .placeholder h3{color:var(--dim)}
   .note{background:#161f17;border:1px solid #27401f;border-radius:8px;padding:10px 13px;
     color:#b7d8a8;font-size:13.5px;margin-bottom:18px}
 
@@ -126,7 +124,7 @@
   <h2 class="sec"><span class="n">02</span>Skills</h2>
   <div class="skills">
     <div class="skill"><h3>Data &amp; ML</h3><div class="tags">
-      <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">scikit-learn</span>
+      <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">scikit-learn</span><span class="tag">NLP</span>
       <span class="tag">Statistics</span><span class="tag">Feature Engineering</span><span class="tag">A/B testing</span>
     </div></div>
     <div class="skill"><h3>Data Engineering</h3><div class="tags">
@@ -202,15 +200,28 @@
     </div>
   </div>
 
-  <div class="note">⬇ One slot left — send me your data science / ML project (title, one line, repo
-     link) and I'll drop it in here.</div>
-
-  <div class="proj placeholder">
-    <div class="top"><h3>[Data Science / ML project title]</h3><span class="date">[month year]</span></div>
-    <p>[The problem, the model/approach, and the outcome — e.g. a classifier that improved X by Y%,
-       deployed as an API / dashboard.]</p>
-    <div class="tech"><b>Tech:</b> [scikit-learn · FastAPI · Docker · …]</div>
-    <div class="plinks"><a href="#">GitHub →</a></div>
+  <div class="proj featured">
+    <div class="top">
+      <h3>mi-person — sentiment &amp; emotion detection <span class="chip">Data Science / NLP · live</span></h3>
+      <span class="date">2022 · rebuilt 2026</span>
+    </div>
+    <p><i>Say the right thing at the right time.</i> Paste a message, review or tweet and mi-person tells
+       you whether it reads as positive, neutral or negative. It also tells you which of <b>27 emotions</b>
+       come through, highlights the words that gave it away, and suggests how to reply. A batch mode
+       scores a whole CSV and shows which texts need a reply first. Models are TF-IDF + logistic
+       regression trained on Google's <b>GoEmotions</b> (54k labelled Reddit comments), with a decision
+       threshold tuned per emotion on the validation split.</p>
+    <p>Evaluated once on the untouched test set, with bootstrap confidence intervals. Sentiment
+       macro F1 is <b>0.69</b>, against <b>0.62</b> for VADER, the standard rule-based tool (paired
+       95% interval for the gap: +0.05 to +0.09). Emotion macro F1 is <b>0.46</b>, level with the
+       fine-tuned BERT reported in the dataset's paper, from a few-megabyte model that runs on a CPU.
+       Originally a 4-person Le Wagon final project with Carlos Lima, Luiza Rosalba and
+       Thaís Carreira. I later rebuilt it with real models, honest evaluation, tests and CI.</p>
+    <div class="tech"><b>Tech:</b> Python · scikit-learn · pandas · NLP · Streamlit · Altair · pytest · GitHub Actions</div>
+    <div class="plinks">
+      <a href="https://mi-person.streamlit.app" target="_blank" rel="noopener">Live demo →</a>
+      <a href="https://github.com/tatchiwiggers/mi-person" target="_blank" rel="noopener">GitHub →</a>
+    </div>
   </div>
 </div></section>
 
