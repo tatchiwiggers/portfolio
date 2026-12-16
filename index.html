@@ -131,7 +131,7 @@
     </div></div>
     <div class="skill"><h3>Data Engineering</h3><div class="tags">
       <span class="tag">Airflow</span><span class="tag">dbt</span><span class="tag">Spark</span>
-      <span class="tag">SQL</span><span class="tag">GCP</span><span class="tag">BigQuery</span>
+      <span class="tag">SQL</span><span class="tag">Snowflake</span><span class="tag">GCP</span><span class="tag">BigQuery</span><span class="tag">Streamlit</span>
     </div></div>
     <div class="skill"><h3>Infra / CI-CD</h3><div class="tags">
       <span class="tag">CI/CD</span><span class="tag">Terraform (IaC)</span><span class="tag">Docker</span>
@@ -179,18 +179,27 @@
 
   <div class="proj featured">
     <div class="top">
-      <h3>Stationeers on Steam — end-to-end data pipeline <span class="chip">Data Engineering</span></h3>
-      <span class="date">2025</span>
+      <h3>Stationeers on Steam — end-to-end data pipeline <span class="chip">Data Engineering · live</span></h3>
+      <span class="date">2026</span>
     </div>
     <p>A production-style analytics stack that collects public Steam data about the game
        <b>Stationeers</b>, warehouses it in <b>Snowflake</b>, models it with <b>dbt</b> and presents the
-       findings in a <b>Streamlit</b> dashboard. Scheduled hourly/daily ingestion with <b>Airflow 3</b>
-       into an append-only raw layer, tested transformations across separate dev and prod environments,
-       and a front end that reads the modelled tables live — answering how the game's reception has
-       evolved, whether patches move review volume and sentiment, and how far players progress by
-       achievement unlock rates. Also captures an hourly concurrent-player history that Steam doesn't keep.</p>
-    <div class="tech"><b>Tech:</b> Apache Airflow 3 · dbt-core · Snowflake · Streamlit · Docker · Python</div>
-    <div class="plinks"><a href="https://github.com/tatchiwiggers/data-processing-app" target="_blank" rel="noopener">GitHub →</a></div>
+       findings in a live <b>Streamlit</b> dashboard. <b>Airflow 3</b> ingests five Steam APIs hourly and
+       daily into an append-only raw layer, and a data-aware schedule triggers dbt to rebuild tested
+       staging and mart models in separate dev and prod environments. GitHub Actions CI runs unit tests,
+       a dbt parse and a DAG import check on every change. It also builds the hourly player-count history
+       that Steam doesn't keep.</p>
+    <p>The dashboard answers three questions with confidence intervals and permutation tests rather
+       than eyeballed averages. How has the game's reception changed over 9 years? Do patch months bring
+       more reviews, or better ones? (More reviews, but no change in sentiment.) And where do players stop
+       progressing? (Most owners never unlock even the most common achievement.) Every finding is
+       recomputed from the data on each page load. The public dashboard signs in as a read-only Snowflake
+       user on a warehouse with a monthly spending cap.</p>
+    <div class="tech"><b>Tech:</b> Apache Airflow 3 · dbt-core · Snowflake · Streamlit · Altair · Docker · GitHub Actions · Python</div>
+    <div class="plinks">
+      <a href="https://stationeers-on-steam.streamlit.app" target="_blank" rel="noopener">Live demo →</a>
+      <a href="https://github.com/tatchiwiggers/data-engineering-processing-app" target="_blank" rel="noopener">GitHub →</a>
+    </div>
   </div>
 
   <div class="note">⬇ One slot left — send me your data science / ML project (title, one line, repo
